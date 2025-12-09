@@ -1,0 +1,7 @@
+{
+  "name": "Chef Luppio Lab",
+  "description": "A demo personal website and dashboard for Chef Luppio to test authentication flows, content management, and mobile-first design patterns.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

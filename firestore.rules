@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Regola fondamentale: Un utente può leggere e scrivere SOLO
+    // nel documento che corrisponde esattamente al suo User ID (Auth UID).
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Opzionale: Validazione schema lato database (Backend Trust)
+      // Impedisce di salvare dati se non sono conformi (es. struttura backup corrotta)
+      // allow write: if request.auth.uid == userId && request.resource.data.keys().hasAll(['recipes', 'updatedAt', 'email']);
+    }
+    
+    // Nega tutto il resto per default (Zero Trust)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
